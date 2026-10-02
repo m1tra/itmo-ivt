@@ -1,0 +1,21 @@
+
+limit: 1000
+memory_size: 4096
+
+memory_mapped_io:
+  0x80: [3]
+  0x84: []
+
+reports:
+  - name: "Трассировка"
+    slice: all
+    view: |
+      STACK={stack:hex} 
+      RSTACK={rstack:hex}
+      ---
+
+  - name: "Результат"
+    slice: last
+    view: |
+      Вход={io:0x80:dec}
+      Выход={io:0x84:dec} 
