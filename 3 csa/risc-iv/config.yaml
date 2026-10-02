@@ -1,0 +1,14 @@
+limit: 2000
+memory_size: 4096
+
+memory_mapped_io:
+  0x80: ["12345678901234567890123456789012\n"]
+  0x84: []
+
+reports:
+
+  - name: "Результат"
+    slice: last
+    view: |
+      Вход={io:0x80:hex}
+      Выход={io:0x84:hex}
