@@ -1,0 +1,18 @@
+limit: 1000
+memory_size: 4096
+
+memory_mapped_io:
+  0x80: [0x12345678, 4]
+  0x84: []    
+
+reports:
+  - name: "Трассировка"
+    slice: all
+    view: |
+      {pc:hex}: {instruction:next} | Acc={Acc:hex} V={V} C={C}
+  
+  - name: "Результат"
+    slice: last
+    view: |
+      Вход: {io:0x80:dec}
+      Выход: {io:0x84:dec}
