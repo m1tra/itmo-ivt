@@ -1,0 +1,25 @@
+
+limit: 1000
+memory_size: 4096
+
+memory_mapped_io:
+  0x80: ["SGVsbG8gd29ybGQh\n"]
+  0x84: []
+
+reports:
+  - name: "Трассировка"
+    slice: all
+    view: |
+      D0={D0:hex} D1={D1:hex} 
+      D2={D2:hex} D3={D3:hex}
+      D5={D5:hex} 
+
+      A0={A0:hex} A1={A1:hex} 
+      A2={A2:hex}
+      ---
+
+  - name: "Результат"
+    slice: last
+    view: |
+      Вход={io:0x80:hex}
+      Выход={io:0x84:dec} 
